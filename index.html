@@ -17,6 +17,12 @@
 </head>
 <body>
   <!-- Página de acceso de TrustCare Corporate: abre el sistema (implementación de Apps Script) en su propia ventana. -->
-  <iframe title="TrustCare Corporate" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbxAPqJ6e22sCDzGRDXe8-vcZGRxacf0Ls2_z9yn0QU3dYMuiz90dggNDl2NH30-GoBJ/exec"></iframe>
+  <iframe title="TrustCare Corporate" allow="clipboard-write"></iframe>
+  <script>
+    // Pase de entrada directa desde TrustCare Stock: se reenvía al sistema y se borra de la dirección.
+    const pase = /^#entrar=([0-9a-z.]+)$/.exec(location.hash);
+    if (pase) history.replaceState(null, '', location.pathname);
+    document.querySelector('iframe').src = 'https://script.google.com/macros/s/AKfycbxAPqJ6e22sCDzGRDXe8-vcZGRxacf0Ls2_z9yn0QU3dYMuiz90dggNDl2NH30-GoBJ/exec' + (pase ? '?entrar=' + pase[1] : '');
+  </script>
 </body>
 </html>
